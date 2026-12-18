@@ -1,0 +1,35 @@
+==============================================================
+ SIGH_GR01 - Credenciales de prueba (Java + MongoDB Atlas)
+ Integrantes: Arias Alan, Caiza Miguel, Charij Sebastián
+==============================================================
+
+USUARIO    CONTRASEÑA     NOMBRE              USO EN LAS PRUEBAS
+---------  -------------  ------------------  ---------------------------------
+sullivan   Sulley2026!    Sullivan James      Acceso normal / CRUD departamentos
+prueba     Sulley2026!    Usuario de Prueba   Bloqueo por intentos fallidos
+
+Reglas del login:
+  - 5 intentos fallidos seguidos bloquean la cuenta durante 5 minutos.
+  - Un acceso correcto reinicia el contador de intentos.
+  - Las contraseñas se guardan con PBKDF2-HMAC-SHA256 (210 000 iteraciones)
+    y sal aleatoria por usuario; nunca en texto plano.
+
+==============================================================
+ Base de datos (MongoDB Atlas)
+==============================================================
+Cluster:            cluster0.8vvhasv.mongodb.net
+Cadena (SRV):       mongodb+srv://<usuario>:<clave>@cluster0.8vvhasv.mongodb.net/
+                    La cadena real está en BaseMongo.URI_POR_DEFECTO o en la
+                    variable de entorno MONGODB_URI (tiene prioridad).
+Base de datos:      sigh_mongo
+Colecciones:        usuarios, departamentos
+Acceso de red:      Atlas > Security > Network Access > agregar la IP actual
+Script de carga:    03. BDD\01. SCRIPTS\sigh_gr01_mongo.js
+                    mongosh "<cadena SRV>" sigh_gr01_mongo.js
+
+==============================================================
+ Aplicación
+==============================================================
+Servidor:           Payara Server 7 (Jakarta EE 11), JDK 21 o superior
+Compilar:           mvn clean package  ->  target\sighmongo.war
+URL:                http://localhost:8080/sighmongo
